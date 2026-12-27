@@ -175,7 +175,7 @@
 	 * reached at 0x1a and the OS04J10 at 0x3c each through a second client.
 	 */
 	sensor: camera@30 {
-		compatible = "smartsens,sc231ai", "novatek,nt99235", "omnivision,os04j10";
+		compatible = "smartsens,sc231ai", "smartsens,sc2210", "novatek,nt99235", "omnivision,os04j10";
 		reg = <0x30>;
 		clocks = <&camera_clocks 35>, <&camera_clocks 35>;
 		clock-names = "xclk", "mclk";
@@ -190,8 +190,9 @@
 				clock-lanes = <0>;
 				data-lanes = <1 2>;
 				/* 378 and 432 MHz: the SC231AI's clocks, its 1080p60
-				 * and its faster 720p100. 553 MHz: the OS04J10's
-				 * 1440p60 on two lanes at RAW10.
+				 * and its faster 720p100; 432 MHz is the SC2210's
+				 * too (1080p60 RAW12 on two lanes). 553 MHz: the
+				 * OS04J10's 1440p60 on two lanes at RAW10.
 				 */
 				link-frequencies = /bits/ 64 <378000000 432000000 552960000>;
 			};

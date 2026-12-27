@@ -17,6 +17,9 @@ define DRACO_AIR_CAMERA_FIRMWARE_BUILD_CMDS
 		usr/usrdata/tunning/sc231_tuning_preview_fpv.bin > $(@D)/sc231-tuning-preview-fpv.bin
 	$(HOST_DIR)/bin/unsquashfs -cat \
 		$(DRACO_AIR_VENDOR_DIR)/stock/root.squashfs \
+		usr/usrdata/tunning/sc2210_tuning_preview_fpv.bin > $(@D)/sc2210-tuning-preview-fpv.bin
+	$(HOST_DIR)/bin/unsquashfs -cat \
+		$(DRACO_AIR_VENDOR_DIR)/stock/root.squashfs \
 		usr/usrdata/tunning/nt99235_tuning_preview_fpv.bin > $(@D)/nt99235-tuning-preview-fpv.bin
 	$(HOST_DIR)/bin/unsquashfs -cat \
 		$(DRACO_AIR_VENDOR_DIR)/stock/root.squashfs \
@@ -38,6 +41,8 @@ define DRACO_AIR_CAMERA_FIRMWARE_INSTALL_TARGET_CMDS
 	cd $(@D) && sha256sum -c $(DRACO_AIR_CAMERA_FIRMWARE_PKGDIR)/files.sha256
 	$(INSTALL) -D -m 0644 $(@D)/sc231-tuning-preview-fpv.bin \
 		$(TARGET_DIR)/lib/firmware/artosyn/sc231-tuning-preview-fpv.bin
+	$(INSTALL) -D -m 0644 $(@D)/sc2210-tuning-preview-fpv.bin \
+		$(TARGET_DIR)/lib/firmware/artosyn/sc2210-tuning-preview-fpv.bin
 	$(INSTALL) -D -m 0644 $(@D)/nt99235-tuning-preview-fpv.bin \
 		$(TARGET_DIR)/lib/firmware/artosyn/nt99235-tuning-preview-fpv.bin
 	$(INSTALL) -D -m 0644 $(@D)/os04j10-tuning-preview-artosyn.bin \

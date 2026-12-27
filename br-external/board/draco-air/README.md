@@ -71,7 +71,7 @@ the initramfs, then `fpvos-update nand install /tmp/package.fwu`.
 
 ## Camera
 
-One device-tree node (`camera@30`) answers for either module the unit carries:
+One device-tree node (`camera@30`) answers for any module the unit carries:
 
 - **OS04J10** (OmniVision, RAW10, i2c `0x3c`): its full 2560x1440@60 linear
   readout; the capture chain takes a 1920x1080 window over it and output 3 of
@@ -79,6 +79,13 @@ One device-tree node (`camera@30`) answers for either module the unit carries:
   recovered register-for-register from the vendor library.
 - **NT99235** (Novatek, RAW12 RGGB, i2c `0x1a`, board M25007): 1920x1080@60,
   its only mode here (the 720p90 table is four-lane).
+- **SC2210** (SmartSens, RAW12, i2c `0x30`): the Draco A1 module, 1920x1080
+  at up to 60/50/30/25 fps on two lanes, its 1080p-native mode -- the
+  sensor's full frame, recovered register-for-register from the vendor
+  library. Its line-length register counts pixel pairs, so the driver
+  reports 2158 pixels a line at a 144 MHz pixel rate; the lanes then run a
+  432 MHz DDR clock the device tree already lists for the SC231AI's faster
+  mode.
 
 `ar9311-camera-load` probes each in turn, keeps the one that answers in
 `/run/ar9311-camera.sensor`, and `ar9311-camera-env` then sources, in order:

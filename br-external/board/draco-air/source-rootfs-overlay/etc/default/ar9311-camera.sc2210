@@ -1,0 +1,21 @@
+# HGLRC Draco A1 Pro Air camera module option: SmartSens SC2210 RAW12 at 0x30,
+# 1920x1080 at up to 60 fps on two lanes, its 1080p-native mode -- the sensor's
+# full frame, so the chain runs at the encode size with no remap. Read over
+# /etc/default/ar9311-camera when ar9311-camera-load found this sensor
+# (/run/ar9311-camera.sensor).
+SENSOR_MODULE=sc2210
+SENSOR_NAME='sc2210*'
+# The receiver's default IPI timing is the SC2210's too (the device tree's is
+# the SC231AI's) until its HSA/HBP/HSD are measured on the bench.
+CSI_ARGS=dt_ipi_timing=0
+TUNING=/lib/firmware/artosyn/sc2210-tuning-preview-fpv.bin
+# Q8 WB anchors: the stock P1's measured indoor balance, as the SC231AI's file
+# starts from; the A1 module's own balance is a bench check, and the AWB's
+# grey-window check works against these anchors.
+WB_RED=313
+WB_BLUE=807
+WB_MODE=auto
+# Statistics channel order is distinct from the sensor bus Bayer order.
+WB_STATS_ORDER=grbg
+# Longest exposure the AE may use, in us: empty, the table's own.
+MAX_EXPOSURE_US=
